@@ -3,15 +3,15 @@
 namespace ErnestDefoe\Mural;
 
 use Carbon\Carbon;
-use Flarum\User\User;
-use Illuminate\Contracts\Filesystem\Factory;
-use Illuminate\Filesystem\FilesystemAdapter;
-use Illuminate\Database\ConnectionInterface;
-use Illuminate\Support\Str;
-use Illuminate\Contracts\Cache\Repository as Cache;
-use Psr\Log\LoggerInterface;
-use Illuminate\Contracts\Queue\Queue;
 use ErnestDefoe\Mural\Job\ArchiveSeason;
+use Flarum\User\User;
+use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Filesystem\Factory;
+use Illuminate\Contracts\Queue\Queue;
+use Illuminate\Database\ConnectionInterface;
+use Illuminate\Filesystem\FilesystemAdapter;
+use Illuminate\Support\Str;
+use Psr\Log\LoggerInterface;
 
 /**
  * Ending a season: the canvas closes and the next one opens in the same

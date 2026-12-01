@@ -119,6 +119,7 @@ class RollbacksController implements RequestHandlerInterface
         if (! is_string($value) || trim($value) === '') {
             return null;
         }
+
         try {
             return Carbon::parse($value)->utc();
         } catch (\Throwable) {

@@ -57,11 +57,11 @@ class PreviewController implements RequestHandlerInterface
         $body = new Stream('php://temp', 'w+b');
         $body->write($png);
 
-        return (new Response($body, 200, [
+        return new Response($body, 200, [
             'Content-Type' => 'image/png',
             'Content-Length' => (string) strlen($png),
             // A forum closed to guests: no shared cache may keep the picture.
             'Cache-Control' => (Access::isPublic() ? 'public' : 'private').', max-age='.self::FRESH,
-        ]));
+        ]);
     }
 }
