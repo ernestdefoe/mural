@@ -46,6 +46,8 @@ class MuralData extends Type
         Placement::query()->where('user_id', $this->user->id)->update(['user_id' => null]);
         Ban::query()->where('user_id', $this->user->id)->delete();
         Ban::query()->where('banned_by', $this->user->id)->update(['banned_by' => null]);
-        resolve('db')->table('mural_painters')->where('user_id', $this->user->id)->delete();
+        // flarum/gdpr builds data types with `new` and fixed arguments, so nothing can be
+        // injected here: the member's own connection is the database.
+        $this->user->getConnection()->table('mural_painters')->where('user_id', $this->user->id)->delete();
     }
 }

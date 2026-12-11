@@ -370,4 +370,25 @@ class MuralTest extends TestCase
         $this->assertSame($before - 2, $season->placements_count);
         $this->assertSame(1, (int) $this->database()->table('mural_painters')->where('user_id', 3)->value('tiles'));
     }
+
+    #[Test]
+    public function gdpr_erasure_forgets_the_painter(): void
+    {
+        $this->assertSame(200, $this->place(2, 1, 1, 3)[0]);
+        $db = $this->database();
+        $this->assertSame(1, $db->table('mural_painters')->where('user_id', 2)->count());
+
+        $c = $this->app()->getContainer();
+        (new \ErnestDefoe\Mural\Gdpr\MuralData(
+            User::query()->findOrFail(2),
+            null,
+            $c->make(\Illuminate\Contracts\Filesystem\Factory::class),
+            $c->make(\Flarum\Settings\SettingsRepositoryInterface::class),
+            $c->make(\Flarum\Http\UrlGenerator::class),
+            $c->make(\Symfony\Contracts\Translation\TranslatorInterface::class),
+        ))->delete();
+
+        $this->assertSame(0, $db->table('mural_painters')->where('user_id', 2)->count());
+        $this->assertSame(0, Placement::query()->where('user_id', 2)->count());
+    }
 }

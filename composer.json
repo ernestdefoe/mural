@@ -57,7 +57,9 @@
             "optional-dependencies": [
                 "flarum/gdpr",
                 "flarum/realtime",
-                "ernestdefoe/cadence"
+                "ernestdefoe/cadence",
+                "fof/forum-widgets-core",
+                "ernestdefoe/bespoke"
             ]
         }
     },
