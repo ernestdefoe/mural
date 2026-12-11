@@ -1,44 +1,44 @@
 import app from 'flarum/admin/app';
+import Extend from 'flarum/common/extenders';
 import type Mithril from 'mithril';
 import { PRESETS, parsePalette } from '../common/palettes';
 
 const t = (key: string, params: Record<string, any> = {}) => app.translator.trans(`ernestdefoe-mural.admin.${key}`, params);
 const key = (name: string) => `ernestdefoe-mural.${name}`;
 
-export function settingsPage(): void {
-  app.registry
-    .for('ernestdefoe-mural')
-    .registerSetting({ setting: key('nav'), type: 'boolean', label: t('settings.nav') })
-    .registerSetting({ setting: key('sidebar_widget'), type: 'boolean', label: t('settings.widget'), help: t('settings.widget_help') })
-    .registerSetting({
+/** The settings page's fields and Mural's permissions, as one Extend.Admin extender. */
+export const settingsPage = () =>
+  new Extend.Admin()
+    .setting(() => ({ setting: key('nav'), type: 'boolean', label: t('settings.nav') }))
+    .setting(() => ({ setting: key('sidebar_widget'), type: 'boolean', label: t('settings.widget'), help: t('settings.widget_help') }))
+    .setting(() => ({
       setting: key('allow_indexing'),
       type: 'boolean',
       label: t('settings.allow_indexing'),
       help: t('settings.allow_indexing_help'),
-    })
-    .registerSetting({
+    }))
+    .setting(() => ({
       setting: key('cooldown'),
       type: 'number',
       min: 0,
       max: 86400,
       label: t('settings.cooldown'),
       help: t('settings.cooldown_help'),
-    })
-    .registerSetting(function (this: any) {
+    }))
+    .customSetting(function (this: any) {
       return groupCooldowns(this.setting(key('group_cooldowns')));
     })
-    .registerSetting(function (this: any) {
+    .customSetting(function (this: any) {
       return <h3 className="MuralAdmin-heading">{t('settings.next_season')}</h3>;
     })
-    .registerSetting({ setting: key('width'), type: 'number', min: 16, max: 512, label: t('settings.width') })
-    .registerSetting({ setting: key('height'), type: 'number', min: 16, max: 512, label: t('settings.height'), help: t('settings.size_help') })
-    .registerSetting(function (this: any) {
+    .setting(() => ({ setting: key('width'), type: 'number', min: 16, max: 512, label: t('settings.width') }))
+    .setting(() => ({ setting: key('height'), type: 'number', min: 16, max: 512, label: t('settings.height'), help: t('settings.size_help') }))
+    .customSetting(function (this: any) {
       return palette(this.setting(key('palette')));
     })
-    .registerPermission({ permission: 'mural.view', icon: 'fas fa-palette', label: t('permissions.view'), allowGuest: true }, 'view', 60)
-    .registerPermission({ permission: 'mural.paint', icon: 'fas fa-paintbrush', label: t('permissions.paint') }, 'reply', 60)
-    .registerPermission({ permission: 'mural.moderate', icon: 'fas fa-broom', label: t('permissions.moderate') }, 'moderate', 60);
-}
+    .permission(() => ({ permission: 'mural.view', icon: 'fas fa-palette', label: t('permissions.view'), allowGuest: true }), 'view', 60)
+    .permission(() => ({ permission: 'mural.paint', icon: 'fas fa-paintbrush', label: t('permissions.paint') }), 'reply', 60)
+    .permission(() => ({ permission: 'mural.moderate', icon: 'fas fa-broom', label: t('permissions.moderate') }), 'moderate', 60);
 
 /** Groups that wait less (or longer) than the base cooldown; empty = the base applies. */
 function groupCooldowns(stream: any): Mithril.Children {
