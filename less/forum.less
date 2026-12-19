@@ -33,7 +33,7 @@
 
   .icon {
     color: var(--primary-color);
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 }
 .MuralPage-meta {
@@ -51,7 +51,7 @@
 }
 .MuralPage-active::before {
   content: '·';
-  margin-right: 10px;
+  margin-inline-end: 10px;
 }
 .MuralPage-actions {
   display: flex;
@@ -63,7 +63,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 9px 2px 8px;
+  padding-block: 2px;
+  padding-inline: 8px 9px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
@@ -162,7 +163,7 @@
 }
 .MuralStage-chip {
   position: absolute;
-  left: 12px;
+  inset-inline-start: 12px;
   top: 12px;
   padding: 4px 10px;
   border-radius: 999px;
@@ -172,11 +173,11 @@
 }
 .MuralStage-zoom {
   color: var(--muted-color);
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 .MuralStage-tools {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 12px;
   display: flex;
   flex-direction: column;
@@ -205,7 +206,8 @@
   align-items: center;
   gap: 8px;
   max-width: ~"calc(100% - 24px)";
-  padding: 6px 6px 6px 14px;
+  padding-block: 6px;
+  padding-inline: 14px 6px;
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
@@ -360,7 +362,7 @@ html:not(#x-hi) .MuralPerson:hover {
   align-items: center;
   gap: 10px;
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .Button.MuralDock-place {
   min-width: 132px;
@@ -537,7 +539,8 @@ html:not(#x-hi) .MuralPerson:hover {
   &::before {
     content: '';
     position: absolute;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     width: var(--share);
     border-radius: 8px;
     background: var(--control-bg);
@@ -569,7 +572,7 @@ html:not(#x-hi) .MuralPerson:hover {
   color: #4d2c0c;
 }
 .MuralLeaders-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text-color);
@@ -668,12 +671,12 @@ html:not(#x-hi) .MuralCard:hover {
 }
 .MuralCard-pill {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   top: 10px;
 }
 .MuralCard-play {
   position: absolute;
-  right: 10px;
+  inset-inline-end: 10px;
   bottom: 10px;
   width: 36px;
   height: 36px;
@@ -753,6 +756,7 @@ html:not(#x-hi) .MuralCard:hover {
   -webkit-appearance: none;
   border-radius: 999px;
   background: linear-gradient(to right, var(--primary-color) var(--pct), var(--body-bg) var(--pct));
+  :dir(rtl) & { background: linear-gradient(to left, var(--primary-color) var(--pct), var(--body-bg) var(--pct)); }
   cursor: pointer;
 
   &::-webkit-slider-thumb {
@@ -984,11 +988,11 @@ html:not(#x-hi) .MuralWidget-link:hover {
     border-radius: 12px;
   }
   .MuralStage-tools {
-    right: 8px;
+    inset-inline-end: 8px;
     top: 8px;
   }
   .MuralStage-chip {
-    left: 8px;
+    inset-inline-start: 8px;
     top: 8px;
   }
   // While the canvas is on screen the dock is fixed to the bottom, so painting
@@ -1000,8 +1004,8 @@ html:not(#x-hi) .MuralWidget-link:hover {
   }
   .MuralDock-slot.is-pinned .MuralDock {
     position: fixed;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     bottom: var(--mural-dock-bottom, 0px);
     // Over other extensions' floating buttons (they sit at 900-1002) on Mural's
     // own page, under a bottom tab bar (1025), the drawer and modals (1050+).
@@ -1039,7 +1043,7 @@ html:not(#x-hi) .MuralWidget-link:hover {
     scroll-snap-align: start;
   }
   .MuralDock-go {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
   .Button.MuralDock-place {
     flex: 1 1 auto;
