@@ -17,6 +17,7 @@
 use ErnestDefoe\Mural\Api;
 use ErnestDefoe\Mural\Gdpr\MuralData;
 use ErnestDefoe\Mural\Http\PageContent;
+use ErnestDefoe\Mural\Pictures;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\ForumResource;
 use Flarum\Api\Schema;
@@ -84,6 +85,8 @@ return [
         }),
 
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
             (new UserData())->addType(MuralData::class),
         ]),

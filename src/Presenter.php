@@ -8,7 +8,7 @@ use Flarum\User\User;
 /** Members and seasons as the browser draws them. */
 class Presenter
 {
-    public function __construct(private readonly SlugManager $slugs, private readonly Archive $archive)
+    public function __construct(private readonly SlugManager $slugs, private readonly Archive $archive, private readonly Pictures $pictures)
     {
     }
 
@@ -24,7 +24,7 @@ class Presenter
             'username' => $user->username,
             'displayName' => $user->display_name,
             'slug' => $this->slugs->forResource(User::class)->toSlug($user),
-            'avatarUrl' => $user->avatar_url,
+            'avatarUrl' => $this->pictures->of($user),
         ];
     }
 
